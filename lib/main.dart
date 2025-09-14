@@ -13,22 +13,17 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
 
-  // تهيئة الاستماع في الخلفية
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
-  // طلب صلاحية الإشعارات (مطلوب في iOS فقط، لكن آمن تضيفه)
   await FirebaseMessaging.instance.requestPermission();
 
-  // الحصول على التوكن
   String? token = await FirebaseMessaging.instance.getToken();
-  print("📱 FCM Token: $token");
+  print(" FCM Token: $token");
 
-  // استقبال الإشعارات أثناء فتح التطبيق
   FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-    print("📨 إشعار مباشر: ${message.notification?.title}");
+    print(" إشعار مباشر: ${message.notification?.title}");
   });
-
-  // عند فتح التطبيق من الإشعار
+  
   FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
     print("📬 فتح من إشعار: ${message.notification?.title}");
   });
